@@ -1,9 +1,9 @@
-# Lazarus JSON Viewer (MetaDarkStyle)
+# Lazarus JSON Viewer
 
 Visual application developed for **Lazarus / Free Pascal** with the **MetaDarkStyle** dark theme, syntax highlighting (`TSynEdit` + `TSynJSONSyn`), text search in the code, an interactive node tree with custom icons (`OnCustomDrawItem`), and a side panel for details.
 
 ## Requirements
-- **Lazarus 3.0+** and **Free Pascal 3.2.2+**
+- **Lazarus 5.0+** and **Free Pascal 3.2.2+**
 - **MetaDarkStyle** package (install it through *Online Package Manager* -> `MetaDarkStyle`)
 - **SynEdit** package (included with Lazarus)
 
