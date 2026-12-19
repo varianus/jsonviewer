@@ -1,0 +1,378 @@
+object frmMain: TfrmMain
+  Left = 260
+  Height = 760
+  Top = 120
+  Width = 1220
+  Caption = 'Lazarus JSON Viewer - MetaDarkStyle'
+  ClientHeight = 760
+  ClientWidth = 1220
+  DesignTimePPI = 96
+  Font.Height = -13
+  Font.Name = 'Segoe UI'
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  Position = poScreenCenter
+  LCLVersion = '3.6.0.0'
+  object pnlTopBar: TPanel
+    Left = 0
+    Height = 46
+    Top = 0
+    Width = 1220
+    Align = alTop
+    BevelOuter = bvNone
+    BorderWidth = 6
+    ClientHeight = 46
+    ClientWidth = 1220
+    TabOrder = 0
+    object btnOpenFile: TButton
+      Left = 8
+      Height = 32
+      Top = 7
+      Width = 96
+      Caption = 'Apri File...'
+      OnClick = btnOpenFileClick
+      TabOrder = 0
+    end
+    object btnFormatJson: TButton
+      Left = 110
+      Height = 32
+      Top = 7
+      Width = 92
+      Caption = 'Formatta'
+      OnClick = btnFormatJsonClick
+      TabOrder = 1
+    end
+    object btnMinifyJson: TButton
+      Left = 208
+      Height = 32
+      Top = 7
+      Width = 92
+      Caption = 'Comprimi'
+      OnClick = btnMinifyJsonClick
+      TabOrder = 2
+    end
+    object btnExport: TButton
+      Left = 306
+      Height = 32
+      Top = 7
+      Width = 104
+      Caption = 'Esporta...'
+      OnClick = btnExportClick
+      TabOrder = 3
+    end
+    object lblStatus: TLabel
+      Left = 428
+      Height = 17
+      Top = 14
+      Width = 220
+      Caption = 'JSON valido'
+      ParentColor = False
+    end
+  end
+  object pgcMain: TPageControl
+    Left = 0
+    Height = 690
+    Top = 46
+    Width = 1220
+    ActivePage = tsJsonCode
+    Align = alClient
+    TabIndex = 0
+    TabOrder = 1
+    OnChange = pgcMainChange
+    object tsJsonCode: TTabSheet
+      Caption = 'Codice JSON'
+      ClientHeight = 658
+      ClientWidth = 1212
+      object pnlCodeSearch: TPanel
+        Left = 0
+        Height = 40
+        Top = 0
+        Width = 1212
+        Align = alTop
+        BevelOuter = bvNone
+        ClientHeight = 40
+        ClientWidth = 1212
+        TabOrder = 0
+        object lblCodeSearch: TLabel
+          Left = 10
+          Height = 17
+          Top = 11
+          Width = 88
+          Caption = 'Cerca nel testo:'
+        end
+        object edtCodeSearch: TEdit
+          Left = 106
+          Height = 25
+          Top = 7
+          Width = 260
+          OnChange = edtCodeSearchChange
+          OnKeyDown = edtCodeSearchKeyDown
+          TabOrder = 0
+          TextHint = 'Testo da cercare nel JSON...'
+        end
+        object btnFindPrev: TButton
+          Left = 374
+          Height = 26
+          Top = 7
+          Width = 82
+          Caption = 'Precedente'
+          OnClick = btnFindPrevClick
+          TabOrder = 1
+        end
+        object btnFindNext: TButton
+          Left = 462
+          Height = 26
+          Top = 7
+          Width = 82
+          Caption = 'Successivo'
+          OnClick = btnFindNextClick
+          TabOrder = 2
+        end
+        object chkCaseSensitive: TCheckBox
+          Left = 556
+          Height = 21
+          Top = 9
+          Width = 132
+          Caption = 'Maiuscole/minuscole'
+          TabOrder = 3
+        end
+        object lblCodeMatchInfo: TLabel
+          Left = 702
+          Height = 17
+          Top = 11
+          Width = 120
+          Caption = ''
+        end
+      end
+      object synJson: TSynEdit
+        Left = 0
+        Height = 618
+        Top = 40
+        Width = 1212
+        Align = alClient
+        Font.Height = -14
+        Font.Name = 'JetBrains Mono'
+        Font.Pitch = fpFixed
+        Font.Quality = fqCleartype
+        Gutter.ShowLineNumbers = True
+        Options = [eoAutoIndent, eoBracketHighlight, eoEnhanceHomeKey, eoGroupUndo, eoShowScrollHint, eoSmartTabs, eoTabIndent]
+        TabOrder = 1
+        OnChange = synJsonChange
+      end
+    end
+    object tsTreeViewer: TTabSheet
+      Caption = 'Albero & Dettagli'
+      ClientHeight = 658
+      ClientWidth = 1212
+      object pnlTreeSearch: TPanel
+        Left = 0
+        Height = 42
+        Top = 0
+        Width = 1212
+        Align = alTop
+        BevelOuter = bvNone
+        ClientHeight = 42
+        ClientWidth = 1212
+        TabOrder = 0
+        object lblNodeSearch: TLabel
+          Left = 10
+          Height = 17
+          Top = 12
+          Width = 112
+          Caption = 'Ricerca nodi (live):'
+        end
+        object edtNodeSearch: TEdit
+          Left = 128
+          Height = 25
+          Top = 8
+          Width = 300
+          OnChange = edtNodeSearchChange
+          TabOrder = 0
+          TextHint = 'Filtra chiavi o valori in tempo reale...'
+        end
+        object btnExpandAll: TButton
+          Left = 438
+          Height = 26
+          Top = 8
+          Width = 96
+          Caption = 'Espandi tutto'
+          OnClick = btnExpandAllClick
+          TabOrder = 1
+        end
+        object btnCollapseAll: TButton
+          Left = 540
+          Height = 26
+          Top = 8
+          Width = 96
+          Caption = 'Comprimi tutto'
+          OnClick = btnCollapseAllClick
+          TabOrder = 2
+        end
+        object lblNodeMatchCount: TLabel
+          Left = 648
+          Height = 17
+          Top = 12
+          Width = 150
+          Caption = ''
+        end
+      end
+      object tvJson: TTreeView
+        Left = 0
+        Height = 616
+        Top = 42
+        Width = 720
+        Align = alClient
+        DefaultItemHeight = 24
+        HideSelection = False
+        Indent = 20
+        Options = [tvoAutoItemHeight, tvoKeepCollapsedNodes, tvoReadOnly, tvoRightClickSelect, tvoRowSelect, tvoShowButtons, tvoShowRoot, tvoToolTips]
+        ReadOnly = True
+        RightClickSelect = True
+        TabOrder = 1
+        OnChange = tvJsonChange
+        OnCustomDrawItem = tvJsonCustomDrawItem
+        OnMouseDown = tvJsonMouseDown
+        OnMouseUp = tvJsonMouseUp
+      end
+      object splViewer: TSplitter
+        Left = 720
+        Height = 616
+        Top = 42
+        Width = 6
+        Align = alRight
+        ResizeAnchor = akRight
+      end
+      object pnlDetails: TPanel
+        Left = 726
+        Height = 616
+        Top = 42
+        Width = 486
+        Align = alRight
+        BevelOuter = bvNone
+        ClientHeight = 616
+        ClientWidth = 486
+        TabOrder = 2
+        object pnlDetailHeader: TPanel
+          Left = 0
+          Height = 140
+          Top = 0
+          Width = 486
+          Align = alTop
+          BevelOuter = bvNone
+          ClientHeight = 140
+          ClientWidth = 486
+          TabOrder = 0
+          object lblDetailTitle: TLabel
+            Left = 12
+            Height = 19
+            Top = 10
+            Width = 160
+            Caption = 'Dettagli Nodo Selezionato'
+            Font.Style = [fsBold]
+          end
+          object lblNodeNameCaption: TLabel
+            Left = 12
+            Height = 17
+            Top = 40
+            Width = 54
+            Caption = 'Chiave:'
+          end
+          object edtNodeName: TEdit
+            Left = 96
+            Height = 25
+            Top = 36
+            Width = 376
+            ReadOnly = True
+            TabOrder = 0
+          end
+          object lblNodeTypeCaption: TLabel
+            Left = 12
+            Height = 17
+            Top = 72
+            Width = 54
+            Caption = 'Tipo:'
+          end
+          object edtNodeType: TEdit
+            Left = 96
+            Height = 25
+            Top = 68
+            Width = 160
+            ReadOnly = True
+            TabOrder = 1
+          end
+          object lblNodePathCaption: TLabel
+            Left = 12
+            Height = 17
+            Top = 104
+            Width = 72
+            Caption = 'JSONPath:'
+          end
+          object edtNodePath: TEdit
+            Left = 96
+            Height = 25
+            Top = 100
+            Width = 376
+            ReadOnly = True
+            TabOrder = 2
+          end
+        end
+        object grdProperties: TStringGrid
+          Left = 0
+          Height = 320
+          Top = 140
+          Width = 486
+          Align = alClient
+          ColCount = 3
+          DefaultColWidth = 140
+          FixedCols = 0
+          Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goColSizing, goRowSelect]
+          RowCount = 2
+          TabOrder = 1
+        end
+        object memNodeValue: TMemo
+          Left = 0
+          Height = 156
+          Top = 460
+          Width = 486
+          Align = alBottom
+          Font.Height = -13
+          Font.Name = 'JetBrains Mono'
+          ReadOnly = True
+          ScrollBars = ssAutoBoth
+          TabOrder = 2
+        end
+      end
+    end
+  end
+  object sbStatus: TStatusBar
+    Left = 0
+    Height = 24
+    Top = 736
+    Width = 1220
+    Panels = <
+      item
+        Text = 'Pronto'
+        Width = 280
+      end
+      item
+        Text = 'Nodi: 0'
+        Width = 180
+      end
+      item
+        Text = 'Tema: MetaDarkStyle'
+        Width = 200
+      end
+    >
+    SimplePanel = False
+  end
+  object dlgOpen: TOpenDialog
+    Filter = 'File JSON (*.json)|*.json|Tutti i file (*.*)|*.*'
+    Left = 1040
+    Top = 8
+  end
+  object dlgSave: TSaveDialog
+    Filter = 'JSON (*.json)|*.json|CSV (*.csv)|*.csv|XML (*.xml)|*.xml|YAML (*.yaml)|*.yaml'
+    Left = 1088
+    Top = 8
+  end
+end
